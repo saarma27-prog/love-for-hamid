@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Hamid ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+/* GENERAL */
+body{
+  margin:0;
+  overflow:hidden;
+  height:100vh;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Playfair Display',serif;
+  color:white;
+  cursor:none;
+}
+
+/* 🎬 CINEMATIC INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:100;
+  animation:fadeOut 3s ease 4s forwards;
+}
+
+#intro h1{
+  font-size:2rem;
+  letter-spacing:4px;
+  animation:fadeIn 3s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden;}
+}
+
+/* MAIN BACKGROUND AFTER INTRO */
+#main{
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top,#4b0000,#1a0000 70%,black);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  animation:showMain 2s ease 4.5s forwards;
+}
+
+@keyframes showMain{
+  to{opacity:1;}
+}
+
+/* STARS */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:0.2;}
+  to{opacity:1;}
+}
+
+/* PASSWORD SCREEN */
+#lockScreen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+}
+
+#lockScreen input{
+  padding:12px 20px;
+  border-radius:20px;
+  border:none;
+  margin-top:15px;
+  text-align:center;
+}
+
+#lockScreen button{
+  margin-top:10px;
+  padding:10px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* ENVELOPE */
+.envelope{
+  width:200px;
+  height:150px;
+  background:#b30000;
+  position:relative;
+  cursor:pointer;
+  border-radius:10px;
+  box-shadow:0 0 30px red;
+  margin-top:20px;
+}
+
+.flap{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:#800000;
+  clip-path:polygon(0 0,100% 0,50% 60%);
+  transition:1s;
+  transform-origin:top;
+}
+
+.open .flap{
+  transform:rotateX(180deg);
+}
+
+/* LOVE CARD */
+.card{
+  position:absolute;
+  padding:70px 90px;
+  border-radius:35px;
+  background:rgba(255,0,0,0.2);
+  backdrop-filter:blur(20px);
+  box-shadow:0 0 60px rgba(255,0,0,0.7);
+  text-align:center;
+  max-width:900px;
+  display:none;
+}
+
+.card h1{
+  font-family:'Great Vibes',cursive;
+  font-size:4rem;
+  color:#ffcccc;
+  text-shadow:0 0 25px red;
+}
+
+.card p{
+  font-size:1.5rem;
+  line-height:1.8;
+}
+
+.arabic{
+  margin-top:20px;
+  font-size:1.7rem;
+  color:#ffb3b3;
+  font-style:italic;
+}
+
+/* ROSES */
+.rose{
+  position:absolute;
+  top:-50px;
+  font-size:2rem;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* SPARKLE */
+.sparkle{
+  position:absolute;
+  pointer-events:none;
+  animation:spark 1s linear forwards;
+}
+@keyframes spark{
+  to{
+    transform:translateY(-20px) scale(0.5);
+    opacity:0;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- 🎬 INTRO -->
+<div id="intro">
+  <h1>✨ A Special Message Is Loading... ✨</h1>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+
+  <div id="lockScreen">
+    <h2>Enter Secret Password ❤️</h2>
+    <input type="password" id="pass" placeholder="Password">
+    <button onclick="unlock()">Open Love</button>
+  </div>
+
+  <div class="envelope" onclick="openLetter()" id="envelope" style="display:none;">
+    <div class="flap"></div>
+  </div>
+
+  <div class="card" id="loveCard">
+    <h1>❤️ Hamid ❤️</h1>
+    <p>
+      You are the love of my life &<br>
+      Together with you is my favorite place to be.
+    </p>
+    <div class="arabic">
+      Qalbī lā yanbiḍu illā biḥubbik ❤️
+    </div>
+  </div>
+
+</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9f63c5e7c3.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* PASSWORD */
+function unlock(){
+  if(document.getElementById("pass").value==="hamid"){
+    document.getElementById("lockScreen").style.display="none";
+    document.getElementById("envelope").style.display="block";
+    document.getElementById("music").play();
+  }
+}
+
+/* OPEN LETTER */
+function openLetter(){
+  document.getElementById("envelope").classList.add("open");
+  setTimeout(()=>{
+    document.getElementById("envelope").style.display="none";
+    document.getElementById("loveCard").style.display="block";
+  },1000);
+}
+
+/* STARS */
+for(let i=0;i<120;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  document.body.appendChild(star);
+}
+
+/* ROSES */
+for(let i=0;i<25;i++){
+  let rose=document.createElement("div");
+  rose.className="rose";
+  rose.innerHTML="🌹";
+  rose.style.left=Math.random()*100+"%";
+  rose.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(rose);
+}
+
+/* SPARKLE CURSOR */
+document.addEventListener("mousemove",e=>{
+  let spark=document.createElement("div");
+  spark.className="sparkle";
+  spark.innerHTML="✨";
+  spark.style.left=e.pageX+"px";
+  spark.style.top=e.pageY+"px";
+  document.body.appendChild(spark);
+  setTimeout(()=>spark.remove(),1000);
+});
+
+</script>
+
+</body>
+</html>
